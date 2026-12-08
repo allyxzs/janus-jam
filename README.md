@@ -42,7 +42,22 @@ Inspirado no deus romano das transições e escolhas — que olha simultaneament
 
 O dashboard é um único arquivo HTML (`src/janus/dashboard/index.html`), sem dependências externas. O novo layout usa fundos escuros, vidro discreto, acentos em verde e âmbar, e se adapta a telas pequenas.
 
-As imagens históricas da interface 1.0 continuam em [`assets/`](assets/); a interface atual está no arquivo HTML do projeto.
+### Tour visual
+
+> As capturas e o GIF abaixo foram gravados na interface **1.0**. O painel **2.0** usa a mesma estrutura de análise e acrescenta o visual atmosférico, a curva de notas, busca no histórico e escolha de provedor. Veja a [interface atual](src/janus/dashboard/index.html) para o desenho e os controles mais recentes.
+
+![GIF do fluxo original de análise no Janus Jam 1.0](assets/demo.gif)
+
+*Demonstração do fluxo: preencher a decisão, escolher um perfil e consultar o relatório. O modo mock usa alternativas e notas fixas.*
+
+| Painel e formulário | Resultado e comparação |
+| :---: | :---: |
+| ![Print do formulário de análise da versão 1.0](assets/print-inicio.png) | ![Print do resultado com abordagem vencedora e ranking da versão 1.0](assets/print-resultado.png) |
+| Problema, objetivo, restrições e perfil de decisão. | Nota ponderada, critérios, vetos e alternativas. |
+
+![Print dos perfis e pesos de decisão da versão 1.0](assets/print-perfis.png)
+
+*Perfis prontos com pesos e notas mínimas. Na versão 2.0, o servidor também permite escolher mock, Ollama ou OpenAI pelo painel.*
 
 **O que dá pra fazer nele:**
 
@@ -262,7 +277,7 @@ janus-jam/
 │   ├── basic_usage.py
 │   └── custom_criteria.py
 ├── src/janus/
-│   ├── __init__.py       # v1.0.0 — exports do Jam
+│   ├── __init__.py       # v2.0.0 — exports do Jam
 │   ├── agent.py          # Orquestração Explorar -> Avaliar -> Decidir (+ histórico)
 │   ├── cli.py            # CLI: analyze, profiles, serve, history, show
 │   ├── dashboard/
