@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janus Jam — Decida com clareza</title>
+<style>
+  :root {
+    --bg0: #05080f; --bg1: #0a1122; --panel: rgba(13, 22, 43, .78);
+    --panel-2: rgba(20, 32, 60, .65); --border: rgba(120, 150, 255, .16);
+    --text: #eef2ff; --muted: #93a1c0; --muted-2: #6b7a99;
+    --blue: #2f7bff; --blue-2: #4dabf7; --violet: #8b5cf6; --pink: #ec4899;
+    --green: #3fb950; --amber: #d29922; --red: #f85149;
+    --grad: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text); line-height: 1.5; min-height: 100vh;
+    background:
+      radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(1px 1px at 32% 68%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 68% 18%, rgba(255,255,255,.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 84% 42%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1px 1px at 48% 88%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 92% 78%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(1200px 500px at 85% -10%, rgba(47, 123, 255, .22), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(139, 92, 246, .16), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg0));
+    background-attachment: fixed;
+  }
+  a { color: var(--blue-2); }
+  button { font-family: inherit; cursor: pointer; }
+  input, textarea, select { font-family: inherit; }
+
+  .app { display: flex; max-width: 1360px; margin: 0 auto; padding: 18px; gap: 18px; align-items: flex-start; }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    width: 216px; flex-shrink: 0; position: sticky; top: 18px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 12px; backdrop-filter: blur(8px);
+  }
+  .logo { display: flex; align-items: center; gap: 9px; padding: 4px 8px 16px; }
+  .logo .mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; font-weight: 800; color: #fff; flex-shrink: 0;
+  }
+  .logo .name { font-size: 19px; font-weight: 800; letter-spacing: .4px; }
+  .logo .name small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav button {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: transparent; border: none; color: var(--muted);
+    padding: 9px 10px; border-radius: 10px; font-size: 14px; text-align: left;
+  }
+  .nav button .ic { width: 20px; text-align: center; font-size: 15px; }
+  .nav button:hover { background: rgba(255,255,255,.05); color: var(--text); }
+  .nav button.active { background: rgba(47, 123, 255, .18); color: #fff; box-shadow: inset 2px 0 0 var(--blue); }
+  .side-foot { margin-top: 18px; padding: 12px 10px 4px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted-2); }
+  .side-foot .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 6px; }
+  .side-foot .dot.server { background: var(--blue-2); }
+
+  /* ---------- Main ---------- */
+  .main { flex: 1; min-width: 0; }
+  .hero { padding: 8px 4px 2px; }
+  .hero h1 {
+    margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -.5px;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; max-width: 640px; }
+  .hero-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .pill {
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 20px; padding: 6px 13px; font-size: 13px;
+  }
+  .pill.active { background: rgba(47, 123, 255, .25); border-color: var(--blue); }
+  .pill .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .btn-primary {
+    margin-left: auto; background: var(--grad); color: #fff; border: none;
+    border-radius: 12px; padding: 10px 18px; font-size: 14px; font-weight: 700;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, .35);
+  }
+  .btn-primary:disabled { opacity: .6; cursor: wait; }
+  .btn-ghost {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 13px; font-size: 13px;
+  }
+  .btn-ghost:hover { border-color: var(--blue); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; margin-top: 16px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; backdrop-filter: blur(8px);
+  }
+  .card h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .card h2 .n { color: var(--blue-2); }
+  .card .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+  textarea, input[type="text"], select {
+    width: 100%; background: rgba(5, 8, 15, .7); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+    font-size: 14px; outline: none;
+  }
+  textarea:focus, input[type="text"]:focus, select:focus { border-color: var(--blue); }
+  textarea { min-height: 84px; resize: vertical; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(47, 123, 255, .16); border: 1px solid rgba(47, 123, 255, .4);
+    border-radius: 16px; padding: 4px 6px 4px 11px; font-size: 13px;
+  }
+  .chip button { background: none; border: none; color: var(--muted); font-size: 14px; padding: 0 4px; }
+  .chip button:hover { color: #fff; }
+  .constraint-row { display: flex; gap: 8px; }
+  .constraint-row input { flex: 1; }
+  .profile-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .profile-pills .pill { padding: 8px 14px; }
+  .profile-pills .pill small { display: block; font-size: 11px; color: var(--muted); }
+  .profile-pills .pill.active small { color: #cfe2ff; }
+  .form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .form-row > div { flex: 1; min-width: 150px; }
+  .hint { font-size: 12px; color: var(--muted-2); margin-top: 6px; }
+  .error {
+    display: none; background: rgba(248, 81, 73, .12); border: 1px solid rgba(248, 81, 73, .5);
+    color: #ffb3b3; border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: 13.5px;
+  }
+
+  /* ---------- Results ---------- */
+  .winner {
+    background: linear-gradient(135deg, rgba(47, 123, 255, .22), rgba(139, 92, 246, .16));
+    border: 1px solid rgba(120, 150, 255, .35);
+  }
+  .winner .kicker { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #bcd6ff; font-weight: 700; }
+  .winner h3 { margin: 6px 0 2px; font-size: 24px; }
+  .winner .meta { color: var(--muted); font-size: 13.5px; }
+  .score-big { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; }
+  .score-big b { font-size: 40px; }
+  .score-big span { color: var(--muted); font-size: 14px; }
+  .bar { height: 10px; background: rgba(255,255,255,.09); border-radius: 6px; overflow: hidden; margin-top: 8px; }
+  .bar > i { display: block; height: 100%; background: var(--grad); border-radius: 6px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .badge { font-size: 12.5px; border-radius: 16px; padding: 4px 11px; border: 1px solid var(--border); background: rgba(255,255,255,.05); }
+  .badge.green { border-color: rgba(63, 185, 80, .6); color: #7ee2a0; }
+  .badge.amber { border-color: rgba(210, 153, 34, .6); color: #f0c35e; }
+  .badge.red { border-color: rgba(248, 81, 73, .6); color: #ffa3a3; }
+  .badge.blue { border-color: rgba(77, 171, 247, .6); color: #a8d4ff; }
+
+  .rank-card { margin-top: 12px; }
+  .rank-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .rank-pos {
+    width: 30px; height: 30px; border-radius: 9px; background: rgba(47, 123, 255, .2);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0;
+  }
+  .rank-pos.first { background: var(--grad); color: #fff; }
+  .rank-head b { font-size: 16px; }
+  .rank-head .type { color: var(--muted); font-size: 13px; }
+  .rank-head .score { margin-left: auto; font-size: 17px; font-weight: 800; }
+  .rank-head .score small { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .crit-bars { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+  .crit-bar { font-size: 12.5px; color: var(--muted); }
+  .crit-bar .row { display: flex; justify-content: space-between; }
+  .crit-bar .row b { color: var(--text); }
+  .crit-bar .bar { height: 6px; margin-top: 3px; }
+  .veto { margin-top: 10px; font-size: 13px; color: #ffa3a3; }
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; font-size: 13.5px; }
+  .pros-cons h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .pros-cons h4.ok { color: var(--green); } .pros-cons h4.no { color: var(--red); }
+  .pros-cons ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .pros-cons li { margin-bottom: 3px; }
+  details.pm { margin-top: 12px; font-size: 13.5px; }
+  details.pm summary { cursor: pointer; color: var(--amber); }
+  details.pm ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+
+  .plan { list-style: none; margin: 0; padding: 0; }
+  .plan li {
+    display: flex; gap: 10px; align-items: flex-start; padding: 9px 4px;
+    border-bottom: 1px solid var(--border); font-size: 14px; cursor: pointer;
+  }
+  .plan li:last-child { border-bottom: none; }
+  .plan li.done { color: var(--muted); text-decoration: line-through; }
+  .plan .box {
+    width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--blue);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #fff; margin-top: 1px;
+  }
+  .plan li.done .box { background: var(--blue); }
+  .trigger {
+    background: rgba(210, 153, 34, .1); border: 1px solid rgba(210, 153, 34, .4);
+    border-radius: 12px; padding: 12px 14px; font-size: 14px;
+  }
+  table.sweep { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  table.sweep td, table.sweep th { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+  table.sweep th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  table.sweep tr.flip td { color: #f0c35e; }
+  .empty-note { color: var(--muted); font-style: italic; font-size: 13.5px; }
+
+  /* ---------- Right column ---------- */
+  .note-card { background: linear-gradient(180deg, rgba(47, 123, 255, .28), rgba(13, 22, 43, .78) 70%); }
+  .note-card .body { font-size: 14px; color: #dbe7ff; }
+  .note-card .meta { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .hist-item {
+    display: block; width: 100%; text-align: left; background: var(--panel-2);
+    border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+    color: var(--text); margin-top: 8px; font-size: 13.5px;
+  }
+  .hist-item:hover { border-color: var(--blue); }
+  .hist-item small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .hist-item .sc { color: var(--blue-2); font-weight: 700; }
+  .chart { display: flex; gap: 10px; align-items: flex-end; height: 110px; padding: 6px 2px 0; }
+  .chart .col-b { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+  .chart .col-b i { display: block; width: 70%; max-width: 34px; background: var(--grad); border-radius: 5px 5px 0 0; }
+  .chart .col-b span { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .chart .col-b b { font-size: 11px; }
+  .stat-row { display: flex; gap: 10px; margin-top: 12px; }
+  .stat { flex: 1; background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-size: 20px; }
+  .stat span { font-size: 11.5px; color: var(--muted); }
+
+  .profile-card { margin-top: 12px; }
+  .profile-card b { font-size: 15px; text-transform: capitalize; }
+  .profile-card .wrow { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .profile-card .wrow b { color: var(--text); font-size: 13px; }
+  .profile-card .bar { height: 7px; }
+
+  .view { display: none; }
+  .view.active { display: block; }
+  footer { text-align: center; color: var(--muted-2); font-size: 12.5px; padding: 22px 0 8px; }
+  @media (max-width: 980px) {
+    .app { flex-direction: column; }
+    .sidebar { width: 100%; position: static; }
+    .nav { flex-direction: row; flex-wrap: wrap; }
+    .nav button { width: auto; }
+    .grid { grid-template-columns: 1fr; }
+    .crit-bars, .pros-cons { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="mark">◑</div>
+      <div class="name">JANUS JAM<small>Decisão estratégica</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-view="painel" class="active"><span class="ic">▦</span> Painel</button>
+      <button data-view="decisoes"><span class="ic">✓</span> Decisões</button>
+      <button data-view="perfis"><span class="ic">⚖</span> Perfis</button>
+      <button data-view="atividade"><span class="ic">▮</span> Atividade</button>
+    </nav>
+    <div class="side-foot">
+      <span class="dot" id="mode-dot"></span><span id="mode-label">Modo demonstração · offline</span>
+      <div style="margin-top:8px">Janus Jam v1.0.0 · Python 3.10+ · zero deps</div>
+      <div style="margin-top:4px"><a href="https://github.com/allyxzs/janus-jam" target="_blank" rel="noopener">github.com/allyxzs/janus-jam</a></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <h1>Decida com clareza.</h1>
+      <p>O Janus explora possibilidades, pesa os trade-offs com uma matriz multicritério e define a melhor abordagem — com plano de ação e gatilho de contingência. Simples assim.</p>
+      <div class="hero-row" id="hero-profiles"></div>
+    </div>
+
+    <!-- ============ VIEW: PAINEL ============ -->
+    <section class="view active" id="view-painel">
+      <div class="grid">
+        <div class="col">
+          <div class="card">
+            <h2><span class="n">1.</span> Nova análise</h2>
+            <p class="sub">Descreva a decisão. O Janus gera as abordagens, avalia e recomenda.</p>
+            <label class="f" for="problem">Problema ou decisão a tomar</label>
+            <textarea id="problem" placeholder="Ex.: Migrar o monólito para microsserviços sem downtime">Migrar o monólito para microsserviços sem downtime</textarea>
+            <label class="f" for="goal">Objetivo (opcional)</label>
+            <input type="text" id="goal" placeholder="Ex.: Reduzir o tempo de deploy em 60%" value="Reduzir o tempo de deploy em 60%">
+            <label class="f">Restrições</label>
+            <div class="constraint-row">
+              <input type="text" id="constraint-input" placeholder="Ex.: Equipe de 4 pessoas (Enter adiciona)">
+              <button class="btn-ghost" id="add-constraint" type="button">+ Adicionar</button>
+            </div>
+            <div class="chips" id="constraint-chips"></div>
+            <label class="f">Perfil de decisão</label>
+            <div class="profile-pills" id="profile-pills"></div>
+            <div class="form-row" style="margin-top:14px">
+              <div>
+                <label class="f" for="num-approaches" style="margin-top:0">Abordagens a gerar</label>
+                <select id="num-approaches">
+                  <option value="2">2 abordagens</option>
+                  <option value="3" selected>3 abordagens</option>
+                  <option value="4">4 abordagens</option>
+                  <option value="5">5 abordagens</option>
+                  <option value="6">6 abordagens</option>
+                </select>
+              </div>
+              <div>
+                <label class="f" for="provider" style="margin-top:0">Provedor</label>
+                <select id="provider">
+                  <option value="demo" selected>Demonstração (offline, determinística)</option>
+                  <option value="server">Servidor Janus (janus serve)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap">
+              <button class="btn-primary" id="run-btn" type="button" style="margin-left:0">Analisar com o Janus →</button>
+              <button class="btn-ghost" id="fill-example" type="button">Preencher exemplo</button>
+            </div>
+            <div class="hint" id="provider-hint">No modo demonstração o Janus usa dados determinísticos (o mesmo MockProvider do Python) — funciona até sem internet e sem servidor.</div>
+            <div class="error" id="error"></div>
+          </div>
+
+          <div id="results"></div>
+        </div>
+
+        <div class="col">
+          <div class="card note-card">
+            <h2>✎ Nota de hoje</h2>
+            <div class="body" id="today-note">Nenhuma decisão ainda hoje. Descreva um problema ao lado e deixe o Janus pesar os trade-offs por você.</div>
+            <div class="meta" id="today-meta"></div>
+          </div>
+
+          <div class="card">
+            <h2>▤ Minhas decisões</h2>
+            <p class="sub">As análises ficam salvas — clique para reabrir.</p>
+            <div id="history-list"><p class="empty-note">Nenhuma decisão salva ainda.</p></div>
+          </div>
+
+          <div class="card">
+            <h2>▮ Atividade</h2>
+            <p class="sub">Nota da abordagem vencedora nas decisões recentes.</p>
+            <div class="chart" id="activity-chart"><p class="empty-note">Sem dados ainda — faça a primeira análise.</p></div>
+            <div class="stat-row">
+              <div class="stat"><b id="stat-total">0</b><span>decisões</span></div>
+              <div class="stat"><b id="stat-avg">—</b><span>nota média</span></div>
+              <div class="stat"><b id="stat-veto">0</b><span>com veto</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: DECISÕES ============ -->
+    <section class="view" id="view-decisoes">
+      <div class="card" style="margin-top:16px">
+        <h2>✓ Todas as decisões</h2>
+        <p class="sub">Histórico completo — do servidor (quando disponível) e das demonstrações salvas neste navegador.</p>
+        <div id="history-full"><p class="empty-note">Nenhuma decisão salva ainda.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: PERFIS ============ -->
+    <section class="view" id="view-perfis">
+      <div class="card" style="margin-top:16px">
+        <h2>⚖ Perfis de decisão</h2>
+        <p class="sub">Cada perfil é um conjunto de critérios com pesos e notas mínimas (veto). Escolha o que combina com o momento.</p>
+        <div id="profiles-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: ATIVIDADE ============ -->
+    <section class="view" id="view-atividade">
+      <div class="card" style="margin-top:16px">
+        <h2>▮ Atividade</h2>
+        <p class="sub">O desempenho das suas decisões ao longo do tempo.</p>
+        <div class="chart" id="activity-chart-big" style="height:160px"><p class="empty-note">Sem dados ainda.</p></div>
+        <div class="stat-row">
+          <div class="stat"><b id="stat-total-2">0</b><span>decisões</span></div>
+          <div class="stat"><b id="stat-avg-2">—</b><span>nota média</span></div>
+          <div class="stat"><b id="stat-veto-2">0</b><span>com veto</span></div>
+          <div class="stat"><b id="stat-best">—</b><span>melhor nota</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Janus Jam v1.0.0 — baseado no Janus Agent v0.2.0 · Python 3.10+ · zero dependências no core · MIT</footer>
+  </main>
+</div>
+<script>
+"use strict";
+/* =====================================================================
+   JANUS JAM — Dashboard
+   Motor de demonstração em JS: mesmos dados do MockProvider (Python) e
+   o mesmo motor determinístico (pesos, vetos, confiança, sensibilidade).
+   Quando servido por `janus serve`, o modo Servidor usa a API Python.
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const LS_KEY = "janus-jam-history-v1";
+const LS_CHECKS = "janus-jam-checks-v1";
+
+/* ---------------- Perfis e critérios (espelho de janus/models.py) ---------------- */
+const CRITERIA = {
+  impact: "Impacto", feasibility: "Viabilidade", risk_control: "Controle de Risco",
+  speed: "Velocidade", cost_efficiency: "Eficiência de Custo",
+};
+const PROFILES = {
+  balanced: [
+    { name: "impact", weight: 0.30, description: "Capacidade de resolver a raiz do problema e gerar valor." },
+    { name: "feasibility", weight: 0.25, description: "Facilidade técnica e operacional de executar com os recursos atuais.", min_acceptable: 4.0 },
+    { name: "risk_control", weight: 0.20, description: "Segurança, previsibilidade e facilidade de reversão caso algo falhe.", min_acceptable: 3.5 },
+    { name: "speed", weight: 0.15, description: "Rapidez para entregar os primeiros resultados mensuráveis." },
+    { name: "cost_efficiency", weight: 0.10, description: "Relação entre custo/esforço investido e retorno obtido." },
+  ],
+  conservative: [
+    { name: "risk_control", weight: 0.35, description: "Segurança, previsibilidade e reversão imediata.", min_acceptable: 6.5 },
+    { name: "feasibility", weight: 0.25, description: "Execução segura com o time e recursos atuais.", min_acceptable: 6.0 },
+    { name: "impact", weight: 0.20, description: "Ganho consistente sem expor a operação." },
+    { name: "cost_efficiency", weight: 0.10, description: "Baixo comprometimento financeiro inicial." },
+    { name: "speed", weight: 0.10, description: "Entregas incrementais previsíveis." },
+  ],
+  aggressive: [
+    { name: "impact", weight: 0.45, description: "Transformação estrutural e máximo retorno potencial." },
+    { name: "speed", weight: 0.25, description: "Velocidade para capturar vantagem competitiva." },
+    { name: "feasibility", weight: 0.15, description: "Capacidade técnica de entregar sob ambição alta.", min_acceptable: 3.0 },
+    { name: "risk_control", weight: 0.10, description: "Mitigação mínima para riscos críticos.", min_acceptable: 2.5 },
+    { name: "cost_efficiency", weight: 0.05, description: "Uso racional de recursos." },
+  ],
+  frugal: [
+    { name: "cost_efficiency", weight: 0.35, description: "Máximo retorno com mínimo gasto e infraestrutura.", min_acceptable: 6.0 },
+    { name: "feasibility", weight: 0.25, description: "Execução simples com equipe enxuta.", min_acceptable: 5.5 },
+    { name: "impact", weight: 0.20, description: "Resolução objetiva do problema principal." },
+    { name: "speed", weight: 0.10, description: "Tempo curto até o primeiro resultado." },
+    { name: "risk_control", weight: 0.10, description: "Prevenção de retrabalho caro.", min_acceptable: 4.0 },
+  ],
+  startup: [
+    { name: "speed", weight: 0.35, description: "Chegar ao mercado antes da concorrência e validar rápido." },
+    { name: "impact", weight: 0.30, description: "Tração e crescimento com o mínimo de atrito." },
+    { name: "cost_efficiency", weight: 0.15, description: "Queimar pouco caixa por unidade de aprendizado.", min_acceptable: 4.0 },
+    { name: "feasibility", weight: 0.10, description: "Dá para construir com o time atual, sem heróis.", min_acceptable: 4.0 },
+    { name: "risk_control", weight: 0.10, description: "Evitar apostas que matem a empresa se falharem.", min_acceptable: 3.0 },
+  ],
+};
+const PROFILE_META = {
+  balanced: { label: "Equilibrado", color: "#4dabf7", desc: "O padrão sensato: impacto e viabilidade em primeiro lugar." },
+  conservative: { label: "Conservador", color: "#3fb950", desc: "Segurança acima de tudo — risco mínimo, reversão imediata." },
+  aggressive: { label: "Arrojado", color: "#f783ac", desc: "Máximo impacto, mesmo que o risco suba junto." },
+  frugal: { label: "Econômico", color: "#d29922", desc: "Cada real conta: retorno máximo com gasto mínimo." },
+  startup: { label: "Startup", color: "#8b5cf6", desc: "Velocidade e tração — validar rápido, gastar pouco." },
+};
+let selectedProfile = "balanced";
+let constraints = ["Equipe de 4 pessoas"];
+let serverAvailable = false;
+let currentReport = null;
+
+/* ---------------- Dados do MockProvider (idênticos ao Python) ---------------- */
+const MOCK_APPROACHES = [
+  { id: "A1", name: "Evolução Incremental Controlada", strategy_type: "Conservadora",
+    summary: "Executa melhorias em ciclos curtos sobre a estrutura atual, validando métricas antes de expandir o escopo.",
+    pros: ["Baixo risco operacional e reversão imediata", "Custo inicial reduzido e entregas rápidas"],
+    cons: ["Pode não eliminar gargalos estruturais profundos", "Teto de escalabilidade menor no longo prazo"],
+    assumptions: ["A base atual suporta extensões modulares"] },
+  { id: "A2", name: "Arquitetura Híbrida Pragmática (Strangler Pattern)", strategy_type: "Equilibrada",
+    summary: "Isola os componentes críticos em novos módulos desacoplados enquanto mantém o núcleo estável em operação.",
+    pros: ["Equilibra alto impacto com risco controlado", "Permite migração progressiva sem interromper o serviço"],
+    cons: ["Exige disciplina de contratos e observabilidade", "Complexidade temporária por manter dois caminhos ativos"],
+    assumptions: ["É possível definir fronteiras claras de domínio"] },
+  { id: "A3", name: "Reconstrução Total Orientada ao Futuro", strategy_type: "Arrojada",
+    summary: "Desenha uma nova solução do zero eliminando dívidas acumuladas e adotando o estado da arte.",
+    pros: ["Máximo potencial de impacto e performance no longo prazo", "Elimina limitações herdadas"],
+    cons: ["Alto custo, prazo longo e risco elevado de atraso", "Demora para gerar valor mensurável"],
+    assumptions: ["Orçamento e prazo têm folga para ciclo longo"] },
+];
+const MOCK_EVALUATIONS = {
+  A1: { scores: { impact: 6.5, feasibility: 9.0, risk_control: 9.0, speed: 8.8, cost_efficiency: 8.5 },
+    rationales: { impact: "Resolve sintomas prioritários com menor ganho estrutural.", feasibility: "Execução direta com recursos atuais.", risk_control: "Mudanças pequenas facilitam rollback.", speed: "Primeiras entregas na primeira semana.", cost_efficiency: "Baixo investimento necessário." },
+    failure_modes: ["Acúmulo de remendos dificultando evolução futura", "Estagnação dos indicadores após ganhos iniciais"] },
+  A2: { scores: { impact: 8.8, feasibility: 8.0, risk_control: 8.2, speed: 7.5, cost_efficiency: 7.8 },
+    rationales: { impact: "Ataca os principais gargalos com visão sustentável.", feasibility: "Viável com planejamento incremental por marcos.", risk_control: "Permite validar cada módulo isoladamente.", speed: "Entrega valor real já no primeiro módulo crítico.", cost_efficiency: "Investimento proporcional ao retorno obtido." },
+    failure_modes: ["Sincronização mal definida entre sistema legado e novo módulo", "Escopo crescer antes de estabilizar o primeiro marco"] },
+  A3: { scores: { impact: 9.4, feasibility: 4.2, risk_control: 3.2, speed: 3.5, cost_efficiency: 4.0 },
+    rationales: { impact: "Potencial máximo caso entregue integralmente.", feasibility: "Alta dependência de alinhamento e capacidade técnica.", risk_control: "Risco elevado de estouro de prazo e regressões.", speed: "Longo período sem entregas visíveis.", cost_efficiency: "Alto custo upfront com retorno tardio." },
+    failure_modes: ["Síndrome do segundo sistema e paralisia por escopo", "Mudança de prioridades antes do lançamento"] },
+};
+const MOCK_DECIDE = {
+  A1: {
+    decision_rationale: "A Evolução Incremental Controlada (A1) vence porque entrega valor desde a primeira semana com risco mínimo e reversão imediata. Enquanto a híbrida (A2) exige mais coordenação e a reconstrução total (A3) expõe o projeto a risco inaceitável, A1 captura ganhos consistentes em ciclos curtos e mensuráveis.",
+    fallback_trigger: "Se os ganhos incrementais estagnarem por dois ciclos seguidos sem mover as métricas de linha de base, migrar o próximo módulo para a abordagem híbrida (A2).",
+  },
+  A2: {
+    decision_rationale: "A Arquitetura Híbrida Pragmática (A2) oferece o melhor equilíbrio entre impacto estrutural e controle de risco. Enquanto a abordagem conservadora (A1) tem teto baixo de ganho e a reconstrução total (A3) expõe o projeto a risco inaceitável, A2 captura resultados consistentes com entregas fatiadas e reversíveis.",
+    fallback_trigger: "Se o primeiro módulo não demonstrar ganho mensurável ou ultrapassar 30% do esforço estimado na etapa piloto, congelar a expansão e adotar A1.",
+  },
+  A3: {
+    decision_rationale: "A Reconstrução Total Orientada ao Futuro (A3) vence porque o teto de ganho das demais abordagens não resolve o problema de raiz. Com folga de orçamento e prazo, o custo do rebuild se paga com a eliminação das dívidas acumuladas.",
+    fallback_trigger: "Se o primeiro marco do rebuild atrasar mais de 30% ou o escopo crescer sem controle, congelar a reconstrução e adotar a abordagem híbrida (A2).",
+  },
+};
+const MOCK_ACTION_PLAN = [
+  "Mapear o componente de maior gargalo e definir métricas de linha de base.",
+  "Especificar contratos de entrada/saída e critérios objetivos de sucesso.",
+  "Implementar o primeiro módulo isolado com telemetria e feature flag.",
+  "Validar em ambiente real com tráfego/escopo controlado e medir impacto.",
+  "Expandir progressivamente para os próximos módulos ou ajustar a rota.",
+];
+
+/* ---------------- Motor determinístico (espelho de janus/scoring.py) ---------------- */
+function normalizeWeights(criteria) {
+  const total = criteria.reduce((s, c) => s + Math.max(c.weight, 0), 0);
+  const out = {};
+  if (total <= 0) { criteria.forEach(c => out[c.name] = 1 / criteria.length); return out; }
+  criteria.forEach(c => out[c.name] = Math.max(c.weight, 0) / total);
+  return out;
+}
+function scoreEvaluations(approaches, evaluations, criteria) {
+  const weights = normalizeWeights(criteria);
+  return approaches.map(a => {
+    const ev = evaluations[a.id];
+    const scores = {};
+    let sum = 0; const vetoReasons = [];
+    for (const c of criteria) {
+      const raw = ev.scores[c.name] ?? 5.0;
+      const clamped = Math.max(0, Math.min(10, raw));
+      scores[c.name] = clamped;
+      sum += clamped * weights[c.name];
+      if (c.min_acceptable != null && clamped < c.min_acceptable) {
+        vetoReasons.push(`${CRITERIA[c.name]} abaixo do mínimo aceitável (${clamped.toFixed(1)} < ${c.min_acceptable.toFixed(1)})`);
+      }
+    }
+    return { approach: a, scores, rationales: ev.rationales, failure_modes: ev.failure_modes,
+      weighted_score: Math.round(sum * 100) / 100, vetoed: vetoReasons.length > 0, veto_reasons: vetoReasons };
+  }).sort((x, y) => (y.vetoed === x.vetoed) ? (y.weighted_score - x.weighted_score) : (x.vetoed ? 1 : -1));
+}
+function computeConfidence(ranked) {
+  if (!ranked.length) return "baixa";
+  if (ranked[0].vetoed) return "baixa (todas as opções sofreram veto — revisar restrições)";
+  if (ranked.length === 1) return "alta";
+  if (ranked[1].vetoed) return "alta";
+  const margin = ranked[0].weighted_score - ranked[1].weighted_score;
+  if (margin >= 1.2) return "alta";
+  if (margin >= 0.5) return "média";
+  return "moderada (empate técnico — considere validação rápida)";
+}
+function sensitivitySweep(ranked, criteria) {
+  const nonVetoed = ranked.filter(e => !e.vetoed);
+  if (nonVetoed.length < 2 || !criteria.length) return [];
+  const leader = nonVetoed[0];
+  const out = [];
+  for (const c of criteria) {
+    for (const [direction, factor] of [["-20%", 0.8], ["+20%", 1.2]]) {
+      const adjusted = criteria.map(x => ({ ...x, weight: x.name === c.name ? x.weight * factor : x.weight }));
+      const weights = normalizeWeights(adjusted);
+      const rescored = [...nonVetoed].sort((a, b) => {
+        const sa = adjusted.reduce((s, k) => s + (a.scores[k.name] ?? 5) * weights[k.name], 0);
+        const sb = adjusted.reduce((s, k) => s + (b.scores[k.name] ?? 5) * weights[k.name], 0);
+        return sb - sa;
+      });
+      out.push({ criterion: c.name, label: CRITERIA[c.name], direction,
+        leader_id: rescored[0].approach.id, leader_name: rescored[0].approach.name,
+        flips: rescored[0].approach.id !== leader.approach.id });
+    }
+  }
+  return out;
+}
+function sensitivityNote(ranked, criteria) {
+  const sweep = sensitivitySweep(ranked, criteria);
+  const top = [...criteria].sort((a, b) => b.weight - a.weight)[0];
+  const down = sweep.find(s => s.criterion === top.name && s.direction === "-20%");
+  if (!ranked.length || ranked.length < 2) return "Sem alternativas suficientes para teste de sensibilidade.";
+  const nonVetoed = ranked.filter(e => !e.vetoed);
+  if (nonVetoed.length < 2) return "Decisão robusta (apenas uma opção atendeu a todos os critérios mínimos).";
+  if (!down.flips) return `Robusta: '${nonVetoed[0].approach.id}' mantém a liderança mesmo reduzindo o peso de ${CRITERIA[top.name]} em 20%.`;
+  return `Sensível a pesos: reduzir ${CRITERIA[top.name]} em 20% passa a liderança para '${down.leader_id}' (${down.leader_name}).`;
+}
+function runDemoAnalysis(problem, goal, profileName) {
+  const criteria = PROFILES[profileName].map(c => ({ ...c, label: CRITERIA[c.name] }));
+  const ranked = scoreEvaluations(MOCK_APPROACHES, MOCK_EVALUATIONS, criteria);
+  const decide = MOCK_DECIDE[ranked[0].approach.id] || MOCK_DECIDE.A2;
+  return {
+    id: "demo-" + Date.now().toString(36),
+    problem, goal, recommended: ranked[0], runner_up: ranked[1] || null,
+    all_evaluations: ranked, criteria,
+    confidence: computeConfidence(ranked),
+    sensitivity_note: sensitivityNote(ranked, criteria),
+    sensitivity_sweep: sensitivitySweep(ranked, criteria),
+    decision_rationale: decide.decision_rationale,
+    action_plan: MOCK_ACTION_PLAN,
+    fallback_trigger: decide.fallback_trigger,
+    provider: "mock:deterministic (demonstração)",
+    created_at: new Date().toISOString(),
+  };
+}
+</script>
+<script>
+"use strict";
+/* ---------------- Interface ---------------- */
+function fmtDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return String(iso).slice(0, 16).replace("T", " ");
+  return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+function loadLocalHistory() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (e) { return []; }
+}
+function saveLocalHistory(report) {
+  const rows = loadLocalHistory().filter(r => r.id !== report.id);
+  rows.unshift(report);
+  try { localStorage.setItem(LS_KEY, JSON.stringify(rows.slice(0, 50))); } catch (e) {}
+  return rows;
+}
+function loadChecks() {
+  try { return JSON.parse(localStorage.getItem(LS_CHECKS) || "{}"); } catch (e) { return {}; }
+}
+function toggleCheck(decisionId, idx) {
+  const checks = loadChecks();
+  const key = decisionId + ":" + idx;
+  checks[key] = !checks[key];
+  try { localStorage.setItem(LS_CHECKS, JSON.stringify(checks)); } catch (e) {}
+  return checks[key];
+}
+function isChecked(decisionId, idx) { return !!loadChecks()[decisionId + ":" + idx]; }
+
+/* ----- Perfis: pills, hero e lista ----- */
+function renderProfiles() {
+  const hero = $("hero-profiles");
+  hero.innerHTML = Object.entries(PROFILE_META).map(([key, meta]) =>
+    `<button class="pill${key === selectedProfile ? " active" : ""}" data-profile="${key}" type="button">
+      <span class="dot" style="background:${meta.color}"></span>${meta.label}</button>`
+  ).join("");
+  hero.querySelectorAll("[data-profile]").forEach(b => b.onclick = () => { selectProfile(b.dataset.profile); });
+
+  const pills = $("profile-pills");
+  pills.innerHTML = Object.entries(PROFILE_META).map(([key, meta]) =>
+    `<button class="pill${key === selectedProfile ? " active" : ""}" data-profile="${key}" type="button">
+      ${meta.label}<small>${meta.desc}</small></button>`
+  ).join("");
+  pills.querySelectorAll("[data-profile]").forEach(b => b.onclick = () => { selectProfile(b.dataset.profile); });
+
+  $("profiles-list").innerHTML = Object.entries(PROFILE_META).map(([key, meta]) => {
+    const crits = PROFILES[key];
+    const maxW = Math.max(...crits.map(c => c.weight));
+    return `<div class="profile-card">
+      <b style="color:${meta.color}">${meta.label}</b>
+      <span style="color:var(--muted); font-size:13px"> — ${meta.desc}</span>
+      ${crits.map(c => `<div class="wrow"><span>${CRITERIA[c.name]}${c.min_acceptable != null ? ` · veto abaixo de ${c.min_acceptable.toFixed(1)}` : ""}</span><b>${Math.round(c.weight * 100)}%</b></div>
+        <div class="bar"><i style="width:${Math.round(c.weight / maxW * 100)}%"></i></div>`).join("")}
+    </div>`;
+  }).join("");
+}
+function selectProfile(key) {
+  selectedProfile = key;
+  renderProfiles();
+}
+
+/* ----- Restrições ----- */
+function renderConstraints() {
+  $("constraint-chips").innerHTML = constraints.map((c, i) =>
+    `<span class="chip">${esc(c)}<button type="button" data-i="${i}" aria-label="Remover">×</button></span>`).join("");
+  $("constraint-chips").querySelectorAll("button").forEach(b => b.onclick = () => {
+    constraints.splice(+b.dataset.i, 1); renderConstraints();
+  });
+}
+function addConstraint() {
+  const input = $("constraint-input");
+  const value = input.value.trim();
+  if (!value) return;
+  constraints.push(value);
+  input.value = "";
+  renderConstraints();
+}
+
+/* ----- Navegação ----- */
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  if (name === "decisoes") renderHistoryFull();
+  if (name === "atividade") renderActivity();
+}
+$("nav").querySelectorAll("button").forEach(b => b.onclick = () => showView(b.dataset.view));
+
+/* ----- Renderização do relatório ----- */
+function critBarsHTML(ev, criteria) {
+  return `<div class="crit-bars">${criteria.map(c => {
+    const v = ev.scores[c.name] ?? 0;
+    return `<div class="crit-bar"><div class="row"><span>${esc(c.label)}</span><b>${v.toFixed(1)}</b></div>
+      <div class="bar"><i style="width:${Math.round(v * 10)}%"></i></div>
+      ${ev.rationales && ev.rationales[c.name] ? `<div style="margin-top:3px">${esc(ev.rationales[c.name])}</div>` : ""}</div>`;
+  }).join("")}</div>`;
+}
+function reportToMarkdown(r) {
+  const rec = r.recommended;
+  const lines = [
+    "# Janus Jam — Relatório de Decisão Estratégica", "",
+    `- **Problema:** ${r.problem}`,
+  ];
+  if (r.goal) lines.push(`- **Objetivo:** ${r.goal}`);
+  lines.push(
+    `- **Provedor:** \`${r.provider}\``, `- **Confiança:** ${r.confidence}`,
+    `- **Sensibilidade:** ${r.sensitivity_note}`, "",
+    `## Melhor Abordagem: [${rec.approach.id}] ${rec.approach.name}`, "",
+    `> **Nota ponderada:** \`${rec.weighted_score.toFixed(2)}/10\` · **Perfil:** ${rec.approach.strategy_type}`, "",
+    rec.approach.summary, "", "### Justificativa", "", r.decision_rationale, "",
+    "## Matriz Comparativa", "",
+  );
+  const headers = r.criteria.map(c => c.label);
+  lines.push("| Pos | Abordagem | " + headers.join(" | ") + " | Nota | Status |");
+  lines.push("| :-: | :--- | " + headers.map(() => ":-:").join(" | ") + " | :-: | :---: |");
+  r.all_evaluations.forEach((ev, i) => {
+    const scores = r.criteria.map(c => (ev.scores[c.name] ?? 0).toFixed(1)).join(" | ");
+    lines.push(`| ${i + 1} | **[${ev.approach.id}]** ${ev.approach.name} | ${scores} | **${ev.weighted_score.toFixed(2)}** | ${ev.vetoed ? "VETO" : "Aprovada"} |`);
+  });
+  lines.push("", "## Plano de Ação", "");
+  r.action_plan.forEach(s => lines.push(`- [ ] ${s}`));
+  lines.push("", "## Gatilho de Contingência (Plano B)", "", `> ${r.fallback_trigger}`, "");
+  return lines.join("\n");
+}
+function download(filename, text, mime) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: mime || "text/plain" }));
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function renderResults(r) {
+  currentReport = r;
+  const rec = r.recommended;
+  const confClass = r.confidence.startsWith("alta") ? "green" : (r.confidence.startsWith("baixa") ? "red" : "amber");
+  const sweepRows = (r.sensitivity_sweep || []).map(s =>
+    `<tr class="${s.flips ? "flip" : ""}"><td>${esc(s.label)}</td><td>${esc(s.direction)}</td>
+     <td>[${esc(s.leader_id)}] ${esc(s.leader_name)}</td><td>${s.flips ? "⚠ troca o líder" : "mantém"}</td></tr>`).join("");
+  $("results").innerHTML = `
+  <div class="card winner">
+    <div class="kicker">✦ Melhor abordagem</div>
+    <h3>[${esc(rec.approach.id)}] ${esc(rec.approach.name)}</h3>
+    <div class="meta">${esc(rec.approach.strategy_type)} · ${esc(rec.approach.summary)}</div>
+    <div class="score-big"><b>${rec.weighted_score.toFixed(2)}</b><span>/ 10</span></div>
+    <div class="bar"><i style="width:${Math.round(rec.weighted_score * 10)}%"></i></div>
+    <div class="badges">
+      <span class="badge ${confClass}">Confiança: ${esc(r.confidence)}</span>
+      ${rec.vetoed ? '<span class="badge red">VETO — abaixo do mínimo em um critério</span>' : '<span class="badge green">Sem vetos</span>'}
+      <span class="badge blue">Provedor: ${esc(r.provider)}</span>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap">
+      <button class="btn-ghost" id="dl-md" type="button">⬇ Markdown</button>
+      <button class="btn-ghost" id="dl-json" type="button">⬇ JSON</button>
+      <button class="btn-ghost" id="copy-md" type="button">⧉ Copiar Markdown</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2.</span> Ranking de possibilidades</h2>
+    <p class="sub">${esc(r.sensitivity_note)}</p>
+    ${r.all_evaluations.map((ev, i) => `
+      <div class="rank-card">
+        <div class="rank-head">
+          <span class="rank-pos${i === 0 ? " first" : ""}">${i + 1}</span>
+          <b>[${esc(ev.approach.id)}] ${esc(ev.approach.name)}</b>
+          <span class="type">${esc(ev.approach.strategy_type)}</span>
+          <span class="score">${ev.weighted_score.toFixed(2)}<small>/10</small></span>
+        </div>
+        ${critBarsHTML(ev, r.criteria)}
+        ${ev.vetoed ? `<div class="veto">⛔ Veto: ${ev.veto_reasons.map(esc).join("; ")}</div>` : ""}
+        <div class="pros-cons">
+          <div><h4 class="ok">✓ Prós</h4><ul>${ev.approach.pros.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+          <div><h4 class="no">✕ Contras</h4><ul>${ev.approach.cons.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+        </div>
+        <details class="pm"><summary>Pré-mortem — como isso pode falhar</summary>
+          <ul>${ev.failure_modes.map(f => `<li>${esc(f)}</li>`).join("")}</ul></details>
+      </div>`).join("")}
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3.</span> Teste de sensibilidade completo</h2>
+    <p class="sub">O que acontece com a liderança se o peso de cada critério variar ±20%.</p>
+    ${sweepRows ? `<table class="sweep"><tr><th>Critério</th><th>Variação</th><th>Líder</th><th>Efeito</th></tr>${sweepRows}</table>`
+      : `<p class="empty-note">Sem alternativas suficientes para o teste.</p>`}
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4.</span> Justificativa da decisão</h2>
+    <p style="margin:0">${esc(r.decision_rationale)}</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5.</span> Plano de ação</h2>
+    <p class="sub">Clique em cada passo ao concluir — o progresso fica salvo neste navegador.</p>
+    <ul class="plan">${r.action_plan.map((s, i) => `
+      <li data-i="${i}" class="${isChecked(r.id, i) ? "done" : ""}">
+        <span class="box">${isChecked(r.id, i) ? "✓" : ""}</span><span>${esc(s)}</span></li>`).join("")}
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">6.</span> Gatilho de contingência (Plano B)</h2>
+    <div class="trigger">⚠ ${esc(r.fallback_trigger)}</div>
+  </div>`;
+
+  $("dl-md").onclick = () => download(`janus-decisao-${r.id}.md`, reportToMarkdown(r), "text/markdown");
+  $("dl-json").onclick = () => download(`janus-decisao-${r.id}.json`, JSON.stringify(r, null, 2), "application/json");
+  $("copy-md").onclick = async ev => {
+    const btn = ev.currentTarget;
+    try { await navigator.clipboard.writeText(reportToMarkdown(r)); btn.textContent = "✓ Copiado!"; }
+    catch (e) { btn.textContent = "Não consegui copiar"; }
+    setTimeout(() => { btn.textContent = "⧉ Copiar Markdown"; }, 2000);
+  };
+  document.querySelectorAll("#results .plan li").forEach(li => li.onclick = () => {
+    const done = toggleCheck(r.id, +li.dataset.i);
+    li.classList.toggle("done", done);
+    li.querySelector(".box").textContent = done ? "✓" : "";
+  });
+
+  $("today-note").textContent = r.decision_rationale;
+  $("today-meta").textContent = `[${rec.approach.id}] ${rec.approach.name} · ${rec.weighted_score.toFixed(2)}/10 · ${fmtDate(r.created_at)}`;
+  document.querySelector("#results").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ----- Histórico e atividade ----- */
+async function fetchServerHistory() {
+  if (!serverAvailable) return [];
+  try {
+    const resp = await fetch("/api/history?limit=20");
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    return (data.decisions || []).map(d => ({
+      id: d.id, problem: d.problem, created_at: d.created_at, provider: d.provider,
+      confidence: d.confidence, recommended: d.recommended, _server: true,
+    }));
+  } catch (e) { return []; }
+}
+function historyItemHTML(r) {
+  const rec = r.recommended || {};
+  const name = rec.name || (rec.approach && rec.approach.name) || "";
+  const score = rec.weighted_score != null ? rec.weighted_score.toFixed(2) : "—";
+  return `<button class="hist-item" data-id="${esc(r.id)}" type="button">
+    <b>${esc(r.problem || "")}</b>
+    <small>${fmtDate(r.created_at)} · <span class="sc">[${esc(rec.id || (rec.approach && rec.approach.id) || "")}] ${esc(name)} · ${score}/10</span>${r._server ? " · servidor" : ""}</small>
+  </button>`;
+}
+async function renderHistory() {
+  const local = loadLocalHistory();
+  const server = await fetchServerHistory();
+  const seen = new Set(local.map(r => r.id));
+  const all = [...local, ...server.filter(r => !seen.has(r.id))].slice(0, 20);
+  const html = all.length ? all.map(historyItemHTML).join("") : `<p class="empty-note">Nenhuma decisão salva ainda.</p>`;
+  $("history-list").innerHTML = html;
+  bindHistoryClicks($("history-list"));
+  const full = all.length ? all.map(historyItemHTML).join("") : `<p class="empty-note">Nenhuma decisão salva ainda.</p>`;
+  $("history-full").innerHTML = full;
+  bindHistoryClicks($("history-full"));
+  renderActivity(all);
+}
+function renderHistoryFull() { renderHistory(); }
+function bindHistoryClicks(container) {
+  container.querySelectorAll(".hist-item").forEach(b => b.onclick = () => openDecision(b.dataset.id));
+}
+async function openDecision(id) {
+  const local = loadLocalHistory().find(r => r.id === id);
+  if (local && local.all_evaluations) { renderResults(local); showView("painel"); return; }
+  if (serverAvailable) {
+    try {
+      const resp = await fetch("/api/decision/" + encodeURIComponent(id));
+      if (resp.ok) { renderResults(await resp.json()); showView("painel"); return; }
+    } catch (e) {}
+  }
+  if (local) { renderResults(local); showView("painel"); }
+}
+function renderActivity(rows) {
+  const data = (rows || loadLocalHistory()).slice(0, 8).reverse();
+  const stats = (el, total, avg, veto, best) => {
+    if ($(el)) $(el).textContent = total;
+  };
+  const total = (rows || loadLocalHistory()).length;
+  const scores = (rows || loadLocalHistory()).map(r => (r.recommended && r.recommended.weighted_score) || 0).filter(v => v > 0);
+  const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : "—";
+  const vetoCount = (rows || loadLocalHistory()).filter(r => r.recommended && r.recommended.vetoed).length;
+  const best = scores.length ? Math.max(...scores).toFixed(2) : "—";
+  ["stat-total", "stat-total-2"].forEach(id => { if ($(id)) $(id).textContent = total; });
+  ["stat-avg", "stat-avg-2"].forEach(id => { if ($(id)) $(id).textContent = avg; });
+  ["stat-veto", "stat-veto-2"].forEach(id => { if ($(id)) $(id).textContent = vetoCount; });
+  if ($("stat-best")) $("stat-best").textContent = best;
+  const chartHTML = data.length ? data.map(r => {
+    const s = (r.recommended && r.recommended.weighted_score) || 0;
+    const label = (r.problem || "").slice(0, 10) || "•";
+    return `<div class="col-b"><b>${s.toFixed(1)}</b><i style="height:${Math.round(s * 10)}px"></i><span title="${esc(r.problem || "")}">${esc(label)}</span></div>`;
+  }).join("") : `<p class="empty-note">Sem dados ainda — faça a primeira análise.</p>`;
+  $("activity-chart").innerHTML = chartHTML;
+  if ($("activity-chart-big")) $("activity-chart-big").innerHTML = chartHTML;
+}
+
+/* ----- Execução ----- */
+function showError(msg) {
+  const el = $("error");
+  el.style.display = "block";
+  el.textContent = msg;
+}
+function hideError() { $("error").style.display = "none"; }
+async function runAnalysis() {
+  const problem = $("problem").value.trim();
+  if (!problem) { showError("Descreva o problema antes de analisar."); $("problem").focus(); return; }
+  hideError();
+  const btn = $("run-btn");
+  btn.disabled = true; btn.textContent = "O Janus está pensando…";
+  const goal = $("goal").value.trim();
+  const numApproaches = parseInt($("num-approaches").value, 10) || 3;
+  const useServer = $("provider").value === "server";
+  try {
+    let report;
+    if (useServer) {
+      if (!serverAvailable) throw new Error("O servidor Janus não responde. Suba com `janus serve` ou use o modo Demonstração.");
+      const resp = await fetch("/api/analyze", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ problem, goal, constraints, profile: selectedProfile, num_approaches: numApproaches, provider: "mock" }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || ("Falha no servidor (" + resp.status + ")"));
+      report = data;
+    } else {
+      await new Promise(r => setTimeout(r, 350)); // deixa o "pensando…" aparecer
+      report = runDemoAnalysis(problem, goal, selectedProfile);
+      saveLocalHistory(report);
+    }
+    renderResults(report);
+    renderHistory();
+  } catch (e) {
+    showError("Erro ao executar Janus: " + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "Analisar com o Janus →";
+  }
+}
+$("run-btn").onclick = runAnalysis;
+$("add-constraint").onclick = addConstraint;
+$("constraint-input").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addConstraint(); } });
+$("fill-example").onclick = () => {
+  $("problem").value = "Escolher a estratégia de autenticação para uma plataforma financeira com 2 milhões de usuários.";
+  $("goal").value = "Lançar em 90 dias sem incidentes de segurança.";
+  constraints = ["Conformidade com LGPD", "Time de 5 engenheiros", "Orçamento enxuto"];
+  renderConstraints();
+  selectProfile("conservative");
+  $("problem").focus();
+};
+$("provider").onchange = () => {
+  const server = $("provider").value === "server";
+  $("provider-hint").textContent = server
+    ? "No modo Servidor o Janus roda o agente Python de verdade (provedor mock por padrão) e salva no histórico do servidor."
+    : "No modo demonstração o Janus usa dados determinísticos (o mesmo MockProvider do Python) — funciona até sem internet e sem servidor.";
+};
+
+/* ----- Inicialização ----- */
+async function detectServer() {
+  try {
+    const resp = await fetch("/api/health", { signal: AbortSignal.timeout(1500) });
+    if (resp.ok) {
+      serverAvailable = true;
+      $("mode-dot").classList.add("server");
+      $("mode-label").textContent = "Conectado ao servidor Janus";
+    }
+  } catch (e) { /* segue em modo demonstração */ }
+}
+renderProfiles();
+renderConstraints();
+renderHistory();
+detectServer().then(() => { renderHistory(); });
+</script>
+</body>
+</html>
