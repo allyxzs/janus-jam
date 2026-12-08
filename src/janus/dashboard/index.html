@@ -238,6 +238,77 @@
     .grid { grid-template-columns: 1fr; }
     .crit-bars, .pros-cons { grid-template-columns: 1fr; }
   }
+  /* Janus Jam 2 — atmospheric decision workspace */
+  :root { --bg0:#071010; --bg1:#101c1c; --panel:rgba(28,42,42,.73); --panel-2:rgba(31,47,47,.72); --border:rgba(218,236,222,.12); --text:#f2f3ed; --muted:#b1bfba; --muted-2:#85958f; --blue:#b9d9cd; --blue-2:#d7eee0; --violet:#d2c7aa; --pink:#efb783; --green:#abd8b6; --amber:#f2b47d; --red:#f4a7a1; --grad:linear-gradient(115deg,#c8e4d5,#f5bd8d); --radius:19px; }
+  body { background:#858b89; font-family:Inter,"Segoe UI",system-ui,sans-serif; color:var(--text); }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(ellipse at 52% 12%,rgba(255,255,255,.2),transparent 60%); }
+  .app { position:relative; max-width:1500px; min-height:min(900px,calc(100vh - 72px)); margin:36px auto; padding:0; gap:0; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:32px; background:#0b1717; box-shadow:0 35px 100px rgba(12,25,25,.3); }
+  .app::before { content:""; position:absolute; inset:0 0 auto; height:880px; pointer-events:none; background:radial-gradient(ellipse 40% 19% at 58% 28%,rgba(217,225,214,.27),transparent 90%),radial-gradient(ellipse 31% 10% at 85% 25%,rgba(194,204,193,.21),transparent 90%),radial-gradient(ellipse 31% 13% at 66% 59%,rgba(224,128,77,.28),transparent 88%),radial-gradient(ellipse 48% 11% at 83% 56%,rgba(126,93,79,.31),transparent 91%),radial-gradient(ellipse 54% 13% at 25% 50%,rgba(120,135,126,.22),transparent 90%),linear-gradient(165deg,#091717 3%,#253331 42%,#122021 78%,#091515); mask-image:linear-gradient(#000 75%,transparent); }
+  .sidebar { position:relative; z-index:1; top:0; width:248px; min-height:900px; align-self:stretch; background:linear-gradient(150deg,rgba(13,29,28,.8),rgba(30,43,41,.7)); border:0; border-right:1px solid var(--border); border-radius:0; padding:38px 20px; backdrop-filter:blur(22px); }
+  .logo { display:block; text-align:center; padding:0 0 38px; }
+  .logo .mark { margin:0 auto 12px; border:1px solid rgba(255,255,255,.24); width:44px; height:44px; border-radius:15px; background:rgba(255,255,255,.1); color:#eac09e; font-size:28px; font-weight:400; }
+  .logo .name { font-size:22px; letter-spacing:-.7px; font-weight:600; }
+  .logo .name small { margin-top:3px; font-size:9px; letter-spacing:2.5px; }
+  .nav { gap:6px; }
+  .nav button { border:1px solid transparent; border-radius:12px; padding:12px 14px; font-size:13px; letter-spacing:.1px; }
+  .nav button.active { background:rgba(225,242,228,.1); border-color:var(--border); box-shadow:none; }
+  .nav button .ic { font-size:21px; font-weight:300; }
+  .side-foot { position:sticky; top:calc(100vh - 160px); margin-top:60px; line-height:1.8; }
+  .side-foot a { color:var(--muted); word-break:break-all; }
+  .main { position:relative; z-index:1; padding:37px 46px 24px; }
+  .hero { padding:0; }
+  .hero-top,.horizon-head,.horizon-labels { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+  .eyebrow,.hero-date,.hero-kicker,.horizon-head,.horizon-labels { font-size:10px; letter-spacing:1.7px; font-weight:650; color:#c0d1c7; }
+  .hero-date { text-align:right; letter-spacing:.6px; text-transform:capitalize; }
+  .hero-intro { display:flex; justify-content:space-between; gap:40px; margin-top:72px; align-items:flex-end; }
+  .hero-kicker { color:#eab886; }
+  .hero h1 { margin:17px 0; font-size:clamp(39px,4vw,65px); font-weight:400; line-height:1.08; letter-spacing:-3px; background:none; color:#f5f5ef; }
+  .hero h1 em { font-style:normal; color:#bed0c5; }
+  .hero p { font-size:14px; line-height:1.7; max-width:560px; color:#d0d9d1; }
+  .hero-summary { flex:0 0 220px; padding:20px 22px; border:1px solid rgba(255,255,255,.17); border-radius:22px; background:rgba(21,36,35,.55); backdrop-filter:blur(13px); }
+  .hero-summary > span,.hero-summary small { display:block; color:#bdcec5; font-size:10px; letter-spacing:1px; }
+  .hero-summary strong { display:block; margin:10px 0 0; font-size:50px; line-height:1; font-weight:350; }
+  .hero-summary button { width:100%; margin-top:18px; padding:10px 0 0; border:0; border-top:1px solid var(--border); background:none; color:#fff; text-align:left; font-size:12px; }
+  .hero-summary button span { float:right; font-size:17px; }
+  .horizon { margin-top:70px; padding:15px 3px 0; }
+  .horizon-head { color:#e0e9de; }
+  .horizon-head span:last-child { color:var(--muted); font-weight:400; letter-spacing:.2px; text-align:right; }
+  #horizon-chart { display:block; width:100%; height:104px; margin:15px 0 -4px; overflow:visible; }
+  .horizon-labels { color:#aebdb3; font-size:9px; letter-spacing:1.3px; }
+  .hero-row { margin-top:30px; }
+  .pill { border-color:rgba(225,240,226,.16); background:rgba(17,31,29,.6); backdrop-filter:blur(12px); padding:8px 13px; }
+  .pill.active { background:rgba(223,239,221,.18); border-color:#bdd8c8; }
+  .grid { grid-template-columns:minmax(0,1fr) 295px; gap:18px; margin-top:24px; }
+  .col { gap:18px; }
+  .card { background:rgba(19,34,33,.82); border-color:var(--border); backdrop-filter:blur(16px); padding:24px; }
+  .card h2 { color:#e3ebe2; font-size:12px; letter-spacing:1.3px; }
+  .card h2 .n { color:#eac39a; }
+  .card .sub { line-height:1.6; }
+  textarea,input[type="text"],select { background:rgba(5,18,17,.56); border-color:rgba(225,239,226,.17); border-radius:11px; }
+  textarea:focus,input[type="text"]:focus,select:focus { border-color:#b9d9cd; box-shadow:0 0 0 3px rgba(185,217,205,.12); }
+  button:focus-visible,a:focus-visible,summary:focus-visible { outline:2px solid #f1c096; outline-offset:3px; }
+  .btn-primary { background:#e7bd96; color:#14201d; box-shadow:none; font-weight:750; }
+  .btn-primary:hover { background:#f5d4ad; }
+  .btn-ghost { background:rgba(255,255,255,.05); }
+  .winner { background:linear-gradient(125deg,rgba(65,86,73,.88),rgba(28,47,47,.88)); border-color:rgba(214,239,209,.26); }
+  .winner .kicker { color:#eac39a; }
+  .bar > i,.rank-pos.first,.chart .col-b i { background:var(--grad); }
+  .rank-card { padding:16px 0; border-top:1px solid var(--border); }
+  .rank-pos { background:rgba(191,220,198,.16); }
+  .note-card { background:linear-gradient(160deg,rgba(104,112,85,.38),rgba(23,41,38,.82)); }
+  .stat { background:rgba(6,22,20,.35); }
+  .server-settings[hidden] { display:none; }
+  .search-history { margin:8px 0 18px; }
+  .comparison-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-top:16px; }
+  .comparison-item { border:1px solid var(--border); background:rgba(255,255,255,.04); border-radius:14px; padding:14px; min-width:0; }
+  .comparison-item b { display:block; font-size:13px; margin:7px 0; }
+  .comparison-item strong { font-size:27px; font-weight:500; }
+  .comparison-item small { color:var(--muted); }
+  .comparison-item.vetoed { border-color:rgba(244,167,161,.4); }
+  footer { color:#aabcb0; }
+  @media(max-width:1050px) { .main { padding:30px; } .sidebar { width:190px; } .hero-intro { margin-top:45px; } .grid { grid-template-columns:1fr; } }
+  @media(max-width:760px) { body { background:#0b1717; } .app { margin:0; border-radius:0; display:block; min-height:100vh; } .sidebar { width:100%; min-height:0; position:relative; padding:16px 18px 8px; border-right:0; border-bottom:1px solid var(--border); } .logo { display:flex; align-items:center; gap:10px; padding:0 0 12px; text-align:left; } .logo .mark { margin:0; width:36px; height:36px; } .logo .name { font-size:16px; } .nav { flex-direction:row; overflow-x:auto; flex-wrap:nowrap; } .nav button { white-space:nowrap; width:auto; padding:8px; font-size:11px; } .side-foot { display:none; } .main { padding:26px 18px; } .hero-top { align-items:flex-start; } .hero-date { max-width:110px; } .hero-intro { margin-top:40px; display:block; } .hero h1 { font-size:clamp(37px,8vw,55px); letter-spacing:-2px; } .hero-summary { display:none; } .horizon { margin-top:42px; } .horizon-head span:last-child { max-width:140px; } .hero-row { margin-top:26px; } .grid { margin-top:24px; } .card { padding:18px; } .stat-row { flex-wrap:wrap; } .stat { min-width:95px; } table.sweep { display:block; overflow-x:auto; white-space:nowrap; } }
+  @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
 </style>
 </head>
 <body>
@@ -245,25 +316,26 @@
   <aside class="sidebar">
     <div class="logo">
       <div class="mark">◑</div>
-      <div class="name">JANUS JAM<small>Decisão estratégica</small></div>
+      <div class="name">Janus Jam<small>DECISION STUDIO</small></div>
     </div>
     <nav class="nav" id="nav">
-      <button data-view="painel" class="active"><span class="ic">▦</span> Painel</button>
-      <button data-view="decisoes"><span class="ic">✓</span> Decisões</button>
-      <button data-view="perfis"><span class="ic">⚖</span> Perfis</button>
-      <button data-view="atividade"><span class="ic">▮</span> Atividade</button>
+      <button data-view="painel" class="active"><span class="ic">◫</span> Visão geral</button>
+      <button data-view="decisoes"><span class="ic">◇</span> Decisões</button>
+      <button data-view="perfis"><span class="ic">◎</span> Perfis</button>
+      <button data-view="atividade"><span class="ic">⌁</span> Atividade</button>
     </nav>
     <div class="side-foot">
       <span class="dot" id="mode-dot"></span><span id="mode-label">Modo demonstração · offline</span>
-      <div style="margin-top:8px">Janus Jam v1.0.0 · Python 3.10+ · zero deps</div>
+      <div style="margin-top:8px">Janus Jam v2.0.0 · Python 3.10+</div>
       <div style="margin-top:4px"><a href="https://github.com/allyxzs/janus-jam" target="_blank" rel="noopener">github.com/allyxzs/janus-jam</a></div>
     </div>
   </aside>
 
   <main class="main">
     <div class="hero">
-      <h1>Decida com clareza.</h1>
-      <p>O Janus explora possibilidades, pesa os trade-offs com uma matriz multicritério e define a melhor abordagem — com plano de ação e gatilho de contingência. Simples assim.</p>
+      <div class="hero-top"><span class="eyebrow">◉ &nbsp; INTELIGÊNCIA DE DECISÃO / VISÃO GERAL</span><span class="hero-date" id="hero-date"></span></div>
+      <div class="hero-intro"><div><span class="hero-kicker">ENCONTRE O MELHOR CAMINHO</span><h1>Decisões mais claras.<br><em>Próximos passos mais fortes.</em></h1><p>Explore alternativas, compare riscos e transforme uma escolha complexa em um plano que você pode executar.</p></div><div class="hero-summary"><span>SEU ESPAÇO DE DECISÃO</span><strong id="hero-total">00</strong><small>análises registradas</small><button type="button" id="hero-new">Criar nova análise <span>↗</span></button></div></div>
+      <div class="horizon" aria-label="Panorama das decisões recentes"><div class="horizon-head"><span>TRAJETÓRIA DAS SUAS DECISÕES</span><span id="horizon-caption">A jornada começa com sua primeira análise</span></div><svg id="horizon-chart" viewBox="0 0 800 100" preserveAspectRatio="none" role="img" aria-label="Notas das decisões recentes"></svg><div class="horizon-labels"><span>EXPLORAR</span><span>AVALIAR</span><span>DECIDIR</span><span>EVOLUIR</span></div></div>
       <div class="hero-row" id="hero-profiles"></div>
     </div>
 
@@ -289,7 +361,7 @@
             <div class="form-row" style="margin-top:14px">
               <div>
                 <label class="f" for="num-approaches" style="margin-top:0">Abordagens a gerar</label>
-                <select id="num-approaches">
+                <select id="num-approaches" disabled title="A demonstração usa três abordagens fixas; escolha o servidor para alterar">
                   <option value="2">2 abordagens</option>
                   <option value="3" selected>3 abordagens</option>
                   <option value="4">4 abordagens</option>
@@ -305,11 +377,15 @@
                 </select>
               </div>
             </div>
+            <div class="form-row server-settings" id="server-settings" hidden>
+              <div><label class="f" for="server-provider">Motor do servidor</label><select id="server-provider"><option value="mock">Mock (teste determinístico)</option><option value="ollama">Ollama local</option><option value="openai">OpenAI compatível</option></select></div>
+              <div><label class="f" for="server-model">Modelo (opcional)</label><input type="text" id="server-model" placeholder="Padrão do provedor"></div>
+            </div>
             <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap">
               <button class="btn-primary" id="run-btn" type="button" style="margin-left:0">Analisar com o Janus →</button>
               <button class="btn-ghost" id="fill-example" type="button">Preencher exemplo</button>
             </div>
-            <div class="hint" id="provider-hint">No modo demonstração o Janus usa dados determinísticos (o mesmo MockProvider do Python) — funciona até sem internet e sem servidor.</div>
+            <div class="hint" id="provider-hint">Demonstração offline com alternativas e notas fixas. Seu texto aparece no relatório, mas não altera a avaliação; use um provedor de IA no servidor para análises específicas.</div>
             <div class="error" id="error"></div>
           </div>
 
@@ -348,6 +424,8 @@
       <div class="card" style="margin-top:16px">
         <h2>✓ Todas as decisões</h2>
         <p class="sub">Histórico completo — do servidor (quando disponível) e das demonstrações salvas neste navegador.</p>
+        <label class="f" for="history-search">Buscar no histórico</label>
+        <input class="search-history" type="text" id="history-search" placeholder="Buscar problema, abordagem ou provedor">
         <div id="history-full"><p class="empty-note">Nenhuma decisão salva ainda.</p></div>
       </div>
     </section>
@@ -376,7 +454,7 @@
       </div>
     </section>
 
-    <footer>Janus Jam v1.0.0 — baseado no Janus Agent v0.2.0 · Python 3.10+ · zero dependências no core · MIT</footer>
+    <footer>Janus Jam v2.0.0 · Python 3.10+ · zero dependências no core · MIT</footer>
   </main>
 </div>
 <script>
@@ -388,7 +466,7 @@
    Quando servido por `janus serve`, o modo Servidor usa a API Python.
    ===================================================================== */
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const LS_KEY = "janus-jam-history-v1";
 const LS_CHECKS = "janus-jam-checks-v1";
 
@@ -724,6 +802,7 @@ function renderResults(r) {
   $("results").innerHTML = `
   <div class="card winner">
     <div class="kicker">✦ Melhor abordagem</div>
+    ${String(r.provider).startsWith("mock") ? '<p class="sub">Simulação com alternativas predefinidas; a recomendação não foi gerada para o problema digitado.</p>' : ""}
     <h3>[${esc(rec.approach.id)}] ${esc(rec.approach.name)}</h3>
     <div class="meta">${esc(rec.approach.strategy_type)} · ${esc(rec.approach.summary)}</div>
     <div class="score-big"><b>${rec.weighted_score.toFixed(2)}</b><span>/ 10</span></div>
@@ -743,6 +822,7 @@ function renderResults(r) {
   <div class="card">
     <h2><span class="n">2.</span> Ranking de possibilidades</h2>
     <p class="sub">${esc(r.sensitivity_note)}</p>
+    <div class="comparison-grid">${r.all_evaluations.map(ev => `<div class="comparison-item${ev.vetoed ? " vetoed" : ""}"><small>[${esc(ev.approach.id)}] · ${esc(ev.approach.strategy_type)}</small><b>${esc(ev.approach.name)}</b><strong>${Number(ev.weighted_score).toFixed(2)}</strong><small> / 10 · ${ev.vetoed ? "Com veto" : "Elegível"}</small></div>`).join("")}</div>
     ${r.all_evaluations.map((ev, i) => `
       <div class="rank-card">
         <div class="rank-head">
@@ -826,7 +906,7 @@ function historyItemHTML(r) {
   const score = rec.weighted_score != null ? rec.weighted_score.toFixed(2) : "—";
   return `<button class="hist-item" data-id="${esc(r.id)}" type="button">
     <b>${esc(r.problem || "")}</b>
-    <small>${fmtDate(r.created_at)} · <span class="sc">[${esc(rec.id || (rec.approach && rec.approach.id) || "")}] ${esc(name)} · ${score}/10</span>${r._server ? " · servidor" : ""}</small>
+    <small>${esc(fmtDate(r.created_at))} · <span class="sc">[${esc(rec.id || (rec.approach && rec.approach.id) || "")}] ${esc(name)} · ${score}/10</span>${r._server ? " · servidor" : ""}</small>
   </button>`;
 }
 async function renderHistory() {
@@ -837,7 +917,9 @@ async function renderHistory() {
   const html = all.length ? all.map(historyItemHTML).join("") : `<p class="empty-note">Nenhuma decisão salva ainda.</p>`;
   $("history-list").innerHTML = html;
   bindHistoryClicks($("history-list"));
-  const full = all.length ? all.map(historyItemHTML).join("") : `<p class="empty-note">Nenhuma decisão salva ainda.</p>`;
+  const query = $("history-search").value.trim().toLocaleLowerCase("pt-BR");
+  const matching = all.filter(r => [r.problem, r.provider, r.recommended?.name, r.recommended?.approach?.name].some(v => String(v || "").toLocaleLowerCase("pt-BR").includes(query)));
+  const full = matching.length ? matching.map(historyItemHTML).join("") : `<p class="empty-note">${query ? "Nenhuma decisão corresponde à busca." : "Nenhuma decisão salva ainda."}</p>`;
   $("history-full").innerHTML = full;
   bindHistoryClicks($("history-full"));
   renderActivity(all);
@@ -848,14 +930,14 @@ function bindHistoryClicks(container) {
 }
 async function openDecision(id) {
   const local = loadLocalHistory().find(r => r.id === id);
-  if (local && local.all_evaluations) { renderResults(local); showView("painel"); return; }
+  if (local && local.all_evaluations) { showView("painel"); renderResults(local); return; }
   if (serverAvailable) {
     try {
       const resp = await fetch("/api/decision/" + encodeURIComponent(id));
-      if (resp.ok) { renderResults(await resp.json()); showView("painel"); return; }
+      if (resp.ok) { showView("painel"); renderResults(await resp.json()); return; }
     } catch (e) {}
   }
-  if (local) { renderResults(local); showView("painel"); }
+  if (local) { showView("painel"); renderResults(local); }
 }
 function renderActivity(rows) {
   const data = (rows || loadLocalHistory()).slice(0, 8).reverse();
@@ -878,6 +960,23 @@ function renderActivity(rows) {
   }).join("") : `<p class="empty-note">Sem dados ainda — faça a primeira análise.</p>`;
   $("activity-chart").innerHTML = chartHTML;
   if ($("activity-chart-big")) $("activity-chart-big").innerHTML = chartHTML;
+  renderHorizon(rows || loadLocalHistory());
+}
+function renderHorizon(rows) {
+  const svg = $("horizon-chart");
+  const recent = rows.slice(0, 8).reverse();
+  $("hero-total").textContent = String(rows.length).padStart(2, "0");
+  $("horizon-caption").textContent = recent.length ? `${recent.length} decisões recentes · nota da abordagem escolhida` : "A jornada começa com sua primeira análise";
+  const values = recent.map(r => Math.max(0, Math.min(10, Number(r.recommended?.weighted_score) || 0)));
+  if (!values.length) {
+    svg.setAttribute("aria-label", "Nenhuma decisão registrada ainda");
+    svg.innerHTML = `<path d="M0 72 C125 72 125 55 250 58 S440 77 540 43 S690 57 800 37" fill="none" stroke="#e4ebde" stroke-opacity=".6" stroke-width="2"/><circle cx="540" cy="43" r="5" fill="#f7cca5"/><circle cx="540" cy="43" r="15" fill="#f7cca5" fill-opacity=".12"/>`;
+    return;
+  }
+  const points = values.map((v,i) => [values.length === 1 ? 400 : 20 + i * 760 / (values.length-1), 87 - v*7.4]);
+  const d = points.map(([x,y],i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+  svg.setAttribute("aria-label", `Notas recentes: ${values.map(v=>v.toFixed(1)).join(", ")}`);
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="#e5ebde" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${points.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${i===points.length-1?6:3.5}" fill="${i===points.length-1?"#f7c493":"#d8e9da"}"/><text x="${x}" y="${Math.max(11,y-13)}" text-anchor="middle" fill="#f1eee4" font-size="11">${values[i].toFixed(1)}</text>`).join("")}`;
 }
 
 /* ----- Execução ----- */
@@ -902,7 +1001,7 @@ async function runAnalysis() {
       if (!serverAvailable) throw new Error("O servidor Janus não responde. Suba com `janus serve` ou use o modo Demonstração.");
       const resp = await fetch("/api/analyze", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ problem, goal, constraints, profile: selectedProfile, num_approaches: numApproaches, provider: "mock" }),
+        body: JSON.stringify({ problem, goal, constraints, profile: selectedProfile, num_approaches: numApproaches, provider: $("server-provider").value, model: $("server-model").value.trim() || undefined }),
       });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || ("Falha no servidor (" + resp.status + ")"));
@@ -921,6 +1020,9 @@ async function runAnalysis() {
   }
 }
 $("run-btn").onclick = runAnalysis;
+$("hero-new").onclick = () => { showView("painel"); $("problem").scrollIntoView({behavior:"smooth",block:"center"}); $("problem").focus(); };
+$("hero-date").textContent = new Intl.DateTimeFormat("pt-BR", {day:"numeric",month:"long",year:"numeric"}).format(new Date());
+$("history-search").addEventListener("input", () => renderHistory());
 $("add-constraint").onclick = addConstraint;
 $("constraint-input").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addConstraint(); } });
 $("fill-example").onclick = () => {
@@ -933,9 +1035,12 @@ $("fill-example").onclick = () => {
 };
 $("provider").onchange = () => {
   const server = $("provider").value === "server";
+  $("server-settings").hidden = !server;
+  $("num-approaches").disabled = !server;
+  $("num-approaches").title = server ? "Quantidade de abordagens solicitadas ao agente" : "A demonstração usa três abordagens fixas; escolha o servidor para alterar";
   $("provider-hint").textContent = server
-    ? "No modo Servidor o Janus roda o agente Python de verdade (provedor mock por padrão) e salva no histórico do servidor."
-    : "No modo demonstração o Janus usa dados determinísticos (o mesmo MockProvider do Python) — funciona até sem internet e sem servidor.";
+    ? "Mock usa alternativas fixas. Para respostas específicas ao seu problema, escolha Ollama ou OpenAI e configure as credenciais necessárias no servidor."
+    : "Demonstração offline com alternativas e notas fixas. Seu texto aparece no relatório, mas não altera a avaliação; use um provedor de IA no servidor para análises específicas.";
 };
 
 /* ----- Inicialização ----- */

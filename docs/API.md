@@ -20,7 +20,7 @@ Serve o dashboard (`src/janus/dashboard/index.html`). Se o servidor não encontr
 ### `GET /api/health`
 
 ```json
-{ "status": "ok", "version": "1.0.0" }
+{ "status": "ok", "version": "2.0.0" }
 ```
 
 ### `GET /api/profiles`
@@ -42,7 +42,7 @@ Devolve os 5 perfis com critérios, pesos, descrições e notas mínimas de veto
 
 ### `GET /api/history?limit=N`
 
-Lista as decisões salvas, da mais recente para a mais antiga (`limit` padrão: 20; `limit=0` lista todas).
+Lista as decisões salvas, da mais recente para a mais antiga (`limit` padrão: 20; mínimo 1, máximo 100).
 
 ```json
 {
@@ -82,10 +82,10 @@ Executa o pipeline completo e salva a decisão no histórico (salvo `save_histor
 }
 ```
 
-- `problem` — obrigatório (string não vazia).
+- `problem` — obrigatório (string não vazia, até 5000 caracteres). `goal`: até 2000 caracteres. `constraints`: até 20 strings de até 500 caracteres. Corpo JSON: até 64 KiB.
 - `profile` — um dos perfis (`balanced`, `conservative`, `aggressive`, `frugal`, `startup`); padrão `balanced`. Perfil desconhecido responde `400`.
 - `provider` — `mock` (padrão), `openai` ou `ollama`. `openai` exige `OPENAI_API_KEY` no ambiente ou `.env`; `ollama` exige o Ollama rodando.
-- `num_approaches` — 2 a 6 (o agente limita automaticamente); padrão 3.
+- `num_approaches` — inteiro de 2 a 6; padrão 3.
 
 **Resposta (200):** o relatório completo em JSON — mesmo formato de `report.to_dict()`:
 

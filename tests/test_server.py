@@ -48,7 +48,7 @@ class TestServer(unittest.TestCase):
         status, body = _http("GET", self.url("/api/health"))
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(body)["status"], "ok")
-        self.assertEqual(json.loads(body)["version"], "1.0.0")
+        self.assertEqual(json.loads(body)["version"], "2.0.0")
 
     def test_dashboard_served(self) -> None:
         status, body = _http("GET", self.url("/"))
@@ -120,6 +120,23 @@ class TestServer(unittest.TestCase):
             {"problem": "X", "profile": "inexistente", "provider": "mock"},
         )
         self.assertEqual(status, 400)
+
+    def test_analyze_rejects_invalid_inputs(self) -> None:
+        for payload in (
+            {"problem": "X", "constraints": "not a list"},
+            {"problem": "X", "num_approaches": "invalid"},
+            {"problem": "X", "num_approaches": 7},
+            {"problem": "X" * 5001},
+            {"problem": "X", "constraints": ["Y" * 501]},
+        ):
+            with self.subTest(payload=payload):
+                status, _ = _http("POST", self.url("/api/analyze"), payload)
+                self.assertEqual(status, 400)
+
+    def test_history_limit_is_bounded(self) -> None:
+        status, body = _http("GET", self.url("/api/history?limit=-1"))
+        self.assertEqual(status, 200)
+        self.assertLessEqual(len(json.loads(body)["decisions"]), 1)
 
     def test_unknown_route_returns_404(self) -> None:
         status, _ = _http("GET", self.url("/api/nada-aqui"))

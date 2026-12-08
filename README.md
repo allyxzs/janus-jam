@@ -3,15 +3,25 @@
 [![CI](https://github.com/allyxzs/janus-jam/actions/workflows/ci.yml/badge.svg)](https://github.com/allyxzs/janus-jam/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-8b5cf6.svg)](CHANGELOG.md)
+[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-b6d8c8.svg)](CHANGELOG.md)
 
-![Demonstração do dashboard Janus Jam](assets/demo.gif)
+> **Janus Jam 2.0** — estúdio de decisões inspirado na atmosfera da referência enviada: superfícies escuras, painéis translúcidos, tons quentes e uma curva que apresenta as notas recentes. O mecanismo de decisão continua no Python; o dashboard consome a mesma API.
 
 > **Janus Jam** é o super update do [Janus Agent](https://github.com/allyxzs/janus-agent) (v0.2.0): o mesmo agente de decisão estratégica — explorar possibilidades, avaliar trade-offs com matriz multicritério, testar a sensibilidade e definir a melhor abordagem — agora com **dashboard web**, **histórico de decisões**, **teste de sensibilidade completo** e um **novo perfil Startup**. Tudo em Python 3.10+ com **zero dependências no core**.
 
 Inspirado no deus romano das transições e escolhas — que olha simultaneamente para o passado (contexto e restrições) e para o futuro (riscos e desdobramentos) — o Janus evita respostas impulsivas dividindo o raciocínio em etapas auditáveis. O Jam é a jam session dessa ideia: decidir em fluxo, ver tudo na tela e guardar cada decisão.
 
 ---
+
+## Novidades da versão 2.0
+
+- **Novo painel**: composição responsiva com visual atmosférico, navegação lateral, cartão de resumo e curva de desempenho das decisões recentes. A curva usa as notas salvas; antes da primeira análise, mostra apenas uma ilustração de estado vazio.
+- **Provedores no painel**: no modo servidor, selecione `mock`, `ollama` ou `openai`, com campo opcional para modelo. OpenAI e Ollama precisam estar configurados no servidor; a chave nunca é enviada pelo navegador.
+- **Histórico pesquisável**: filtre decisões por problema, abordagem ou provedor; reabra o relatório, acompanhe o plano, compare notas e exporte Markdown/JSON.
+- **Comparação em destaque**: cartões de todas as abordagens, notas e veto; continuam disponíveis as justificativas por critério, pré-mortem e varredura de sensibilidade.
+- **API mais previsível**: valida tamanho de requisições, problema, objetivo, restrições, perfil e quantidade de abordagens; paginação do histórico limitada a 100 itens.
+
+> **Sobre a demonstração:** o modo offline e o provedor `mock` têm alternativas e avaliações predefinidas. O texto digitado é preservado no relatório, mas não muda as notas nem gera recomendações específicas. Use Ollama ou OpenAI via servidor para analisar o conteúdo do seu problema.
 
 ## O que mudou do Janus Agent v0.2.0 para o Janus Jam v1.0.0
 
@@ -30,24 +40,24 @@ Inspirado no deus romano das transições e escolhas — que olha simultaneament
 
 ## Dashboard — "Decida com clareza."
 
-O dashboard é um único arquivo HTML (`src/janus/dashboard/index.html`), sem dependências externas, com a linguagem visual de um painel de gestão moderno: tema escuro, cards em vidro, sidebar e acentos em gradiente azul → violeta → rosa.
+O dashboard é um único arquivo HTML (`src/janus/dashboard/index.html`), sem dependências externas. O novo layout usa fundos escuros, vidro discreto, acentos em verde e âmbar, e se adapta a telas pequenas.
 
-![Painel inicial do Janus Jam](assets/print-inicio.png)
+As imagens históricas da interface 1.0 continuam em [`assets/`](assets/); a interface atual está no arquivo HTML do projeto.
 
 **O que dá pra fazer nele:**
 
 - **Nova análise** — problema, objetivo, restrições (chips), perfil, quantidade de abordagens e provedor.
-- **Modo demonstração (offline)** — o motor inteiro roda no navegador: mesmos dados do `MockProvider` e o mesmo motor determinístico do Python. Funciona abrindo o arquivo, sem internet e sem servidor.
-- **Modo servidor** — quando o dashboard é servido por `janus serve`, ele usa o agente Python de verdade (mock, OpenAI ou Ollama) e lê o histórico do servidor.
+- **Modo demonstração (offline)** — o motor determinístico roda no navegador com dados fixos do `MockProvider`. Funciona abrindo o arquivo, sem internet e sem servidor.
+- **Modo servidor** — quando servido por `janus serve`, escolha mock, OpenAI ou Ollama e leia o histórico persistido pelo Python.
 - **Resultado completo** — cartão da abordagem vencedora com nota, ranking com barras por critério, vetos, prós/contras, pré-mortem, justificativa, plano de ação com checklist clicável (salvo no navegador) e gatilho de contingência.
 - **Nota de hoje, Minhas decisões e Atividade** — a justificativa da última decisão, o histórico clicável e o gráfico das notas vencedoras.
 - **Exportar** — baixar o relatório em Markdown ou JSON, ou copiar o Markdown.
 
-![Resultado de uma análise no dashboard](assets/print-resultado.png)
+
 
 ### Perfis de decisão
 
-![Perfis de decisão do Janus Jam](assets/print-perfis.png)
+
 
 | Perfil | Foco | Quando usar |
 | --- | --- | --- |
@@ -110,7 +120,7 @@ cp .env.example .env
 
 ```bash
 janus serve
-# Janus Jam v1.0.0 no ar: http://127.0.0.1:8765/
+# Janus Jam v2.0.0 no ar: http://127.0.0.1:8765/
 ```
 
 Abra o endereço no navegador. Para abrir direto:
@@ -290,7 +300,7 @@ ruff check src tests examples
 pytest -v
 ```
 
-35 testes cobrindo o pipeline completo, o motor de pontuação e a varredura de sensibilidade, o histórico JSONL, o servidor HTTP (endpoints e dashboard) e a CLI.
+37 testes cobrindo o pipeline completo, o motor de pontuação e a varredura de sensibilidade, o histórico JSONL, o servidor HTTP (endpoints e dashboard) e a CLI.
 
 ## Licença
 
@@ -298,4 +308,4 @@ Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais
 
 ---
 
-*Janus Jam v1.0.0 — baseado no [Janus Agent v0.2.0](https://github.com/allyxzs/janus-agent) de @allyxzs.*
+*Janus Jam v2.0.0 — baseado no [Janus Agent v0.2.0](https://github.com/allyxzs/janus-agent) de @allyxzs.*

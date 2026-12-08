@@ -27,6 +27,7 @@ from janus.models import PROFILES
 from janus.providers import MockProvider, OllamaProvider, OpenAICompatibleProvider
 
 DASHBOARD_DIR = Path(__file__).resolve().parent / "dashboard"
+MAX_BODY_BYTES = 64 * 1024
 
 
 def _dashboard_file() -> Path:
@@ -79,7 +80,12 @@ class JanusRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _read_json(self) -> dict:
-        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError as exc:
+            raise ValueError("Content-Length inválido.") from exc
+        if length > MAX_BODY_BYTES:
+            raise ValueError("Requisição excede o limite de 64 KiB.")
         if length <= 0:
             return {}
         raw = self.rfile.read(length)
@@ -132,7 +138,7 @@ class JanusRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/history":
             query = parse_qs(parsed.query)
             try:
-                limit = int(query.get("limit", ["20"])[0])
+                limit = max(1, min(int(query.get("limit", ["20"])[0]), 100))
             except ValueError:
                 limit = 20
             rows = list_reports(limit=limit)
@@ -176,6 +182,23 @@ class JanusRequestHandler(BaseHTTPRequestHandler):
             if not problem:
                 self._send_json(400, {"error": "O campo 'problem' é obrigatório."})
                 return
+            if len(problem) > 5000:
+                raise ValueError("O problema deve ter até 5000 caracteres.")
+            goal = str(payload.get("goal") or "").strip()
+            if len(goal) > 2000:
+                raise ValueError("O objetivo deve ter até 2000 caracteres.")
+            constraints = payload.get("constraints") or []
+            if (not isinstance(constraints, list) or len(constraints) > 20
+                    or any(not isinstance(c, str) or len(c) > 500 for c in constraints)):
+                raise ValueError("Use até 20 restrições de até 500 caracteres cada.")
+            try:
+                num_approaches = int(payload.get("num_approaches") or 3)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("num_approaches deve ser um número entre 2 e 6.") from exc
+            if not 2 <= num_approaches <= 6:
+                raise ValueError("num_approaches deve estar entre 2 e 6.")
+            if payload.get("profile") and payload["profile"] not in PROFILES:
+                raise ValueError("Perfil de decisão desconhecido.")
             provider = _build_provider(
                 str(payload.get("provider") or os.getenv("JANUS_PROVIDER", "mock")),
                 payload.get("model"),
@@ -183,10 +206,10 @@ class JanusRequestHandler(BaseHTTPRequestHandler):
             agent = JanusAgent(provider=provider)
             report = agent.analyze(
                 problem,
-                goal=str(payload.get("goal") or ""),
-                constraints=[str(c) for c in payload.get("constraints") or []],
+                goal=goal,
+                constraints=constraints,
                 profile=payload.get("profile") or "balanced",
-                num_approaches=int(payload.get("num_approaches") or 3),
+                num_approaches=num_approaches,
                 save_history=bool(payload.get("save_history", True)),
             )
             self._send_json(200, report.to_dict())

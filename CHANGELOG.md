@@ -2,6 +2,15 @@
 
 Todas as alterações relevantes do **Janus Jam** serão documentadas neste arquivo.
 
+## [2.0.0] - 2026-12-08 — Decision Studio
+
+### Adicionado
+- Novo visual responsivo inspirado na referência atmosférica, com curva SVG das notas reais do histórico, resumo, comparação em cartões e busca de decisões.
+- Seleção de provedor e modelo no dashboard ao usar o servidor: mock, Ollama ou OpenAI compatível.
+- Aviso explícito no modo demonstração e nos relatórios mock de que as avaliações são fixas e não específicas ao texto digitado.
+- Validação de limites dos campos e tamanho do JSON na API; limite de histórico entre 1 e 100.
+- Testes de entradas inválidas e limite de histórico.
+
 ## [1.0.0] - 2026-12-08 — Janus Jam (super update)
 
 Baseado no Janus Agent v0.2.0, publicado como novo repositório `allyxzs/janus-jam`.

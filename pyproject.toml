@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "janus-jam"
-version = "1.0.0"
-description = "Janus Jam — Agente de IA que avalia possibilidades, pondera trade-offs e define a melhor abordagem. Agora com dashboard web, histórico de decisões e teste de sensibilidade completo."
+version = "2.0.0"
+description = "Janus Jam — estúdio de decisões com análise multicritério, provedores de IA, histórico e visualização de sensibilidade."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
